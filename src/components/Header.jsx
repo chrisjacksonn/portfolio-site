@@ -25,7 +25,7 @@ const Header = () => {
               </a>
             </div>
           </div>
-          <p className="description"><em>Systems Design Engineering</em> student at the <em>University of Waterloo</em>. Building <em>LLM-native advertising</em> and <em>deterministic systems</em>.</p>
+          <p className="description"><em>Systems Design Engineering</em> student at the <em>University of Waterloo</em>. Currently building <em>LLM-native advertising</em> and <em>deterministic systems</em>.</p>
         </div>
         <div className="navbar-right">
           <div className="social-links desktop-social">
