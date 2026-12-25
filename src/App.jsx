@@ -183,11 +183,6 @@ function App() {
     <div className="app">
       <Header />
       <Projects onProjectClick={handleProjectClick} />
-      <footer className="footer">
-        <div className="footer-content">
-          <p>&copy; {new Date().getFullYear()} Chris Jackson</p>
-        </div>
-      </footer>
     </div>
   )
 }
