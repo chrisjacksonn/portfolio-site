@@ -107,7 +107,7 @@ const ProjectDetail = ({ project, onBack }) => {
         {project.id === 7 && (
           <div className="about-this-role-section">
             <h4>About This Role</h4>
-            <p>I spent a 2026 work term at Shopify as a <strong>Software Engineer Intern</strong> on the <strong>Ads Channels</strong> team, working on <a href="https://www.shopify.com/ca/shop-campaigns" target="_blank" rel="noopener noreferrer" className="team-member-link">Shop Campaigns</a>, Shopify's customer acquisition product. Merchants set a target cost per acquisition and pay only when a shopper actually buys, and the system places ads across the Shop app, the Shopify Product Network, and external channels like Meta, Google, and ChatGPT. The product has driven over 10 million attributed sales.</p>
+            <p>I spent a 2026 work term at Shopify as a <strong>Software Engineering Intern</strong> on the <strong>Ads Channels</strong> team, working on <a href="https://www.shopify.com/ca/shop-campaigns" target="_blank" rel="noopener noreferrer" className="team-member-link">Shop Campaigns</a>, Shopify's customer acquisition product. Merchants set a target cost per acquisition and pay only when a shopper actually buys, and the system places ads across the Shop app, the Shopify Product Network, and external channels like Meta, Google, and ChatGPT. The product has driven over 10 million attributed sales.</p>
 
             <div className="role-subsection">
               <h5>System Architecture</h5>
@@ -136,7 +136,7 @@ const ProjectDetail = ({ project, onBack }) => {
         {project.id === 1 && (
           <div className="about-this-role-section">
             <h4>About This Role</h4>
-            <p>I'm a <strong>Machine Learning Engineer</strong> on WAT.ai, one of Waterloo's student-run AI design teams, working on FORTif.ai. The work grew into a research paper, <a href="https://drive.google.com/file/d/1zBYuexehyjrdZFhFxgOlSuqkMTsDlqgR/view" target="_blank" rel="noopener noreferrer" className="team-member-link"><em>FORTif.ai: A Multimodal Platform for Safer Independent Living</em></a>, which I co-authored with a 13-person team spanning Waterloo, York, and Queen's, supported by WAT.ai and the UbiLab at the University of Waterloo. We presented the work at <strong>CUCAI 2026</strong>, Canada's largest undergraduate AI conference, and the paper is published in the <a href="https://cucai.ca/papers/19" target="_blank" rel="noopener noreferrer" className="team-member-link">conference proceedings</a>.</p>
+            <p>I was a <strong>Machine Learning Engineer</strong> on WAT.ai, one of Waterloo's student-run AI design teams, working on FORTif.ai. The work grew into a research paper, <a href="https://drive.google.com/file/d/1zBYuexehyjrdZFhFxgOlSuqkMTsDlqgR/view" target="_blank" rel="noopener noreferrer" className="team-member-link"><em>FORTif.ai: A Multimodal Platform for Safer Independent Living</em></a>, which I co-authored with a 13-person team spanning Waterloo, York, and Queen's, supported by WAT.ai and the UbiLab at the University of Waterloo. We presented the work at <strong>CUCAI 2026</strong>, Canada's largest undergraduate AI conference, and the paper is published in the <a href="https://cucai.ca/papers/19" target="_blank" rel="noopener noreferrer" className="team-member-link">conference proceedings</a>.</p>
 
             <div className="role-subsection">
               <h5>The Project</h5>

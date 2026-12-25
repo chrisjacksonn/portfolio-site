@@ -7,15 +7,15 @@ export const projectsData = [
     title: "Shopify",
     year: "2026",
     timeline: "May 2026 - Aug. 2026",
-    jobTitle: "Software Engineer Intern",
-    description: "Working on Shop Campaigns, Shopify's pay-per-sale customer acquisition product.",
+    jobTitle: "Software Engineering Intern",
+    description: "Worked on Shop Campaigns, Shopify's pay-per-sale customer acquisition product.",
     image: "./images/ShopifyBg.webp"
   },
   {
     id: 1,
     title: "WAT.ai",
     year: "2026",
-    timeline: "Sep. 2025 - Present",
+    timeline: "Sep. 2025 - May 2026",
     jobTitle: "Machine Learning Engineer",
     description: "Built FORTif.ai, a multimodal AI platform for safer independent living.",
     image: "./images/WataiHero.webp",
@@ -46,7 +46,7 @@ export const projectsData = [
     title: "Aeon Stellar Commerce",
     year: "2025",
     timeline: "Jun. 2025 - Aug. 2025",
-    jobTitle: "Full Stack Developer",
+    jobTitle: "Software Engineering Intern",
     description: "Developed subscription paywall system for Canada's first AI-powered dietary marketplace.",
     image: "./images/AeonHero.webp",
     tech: "React.js, Stripe, Firebase, Figma, API Integration, Payment Systems, Subscription Management, UX Design"
@@ -55,9 +55,9 @@ export const projectsData = [
     id: 3,
     title: "Encore Financial Ltd",
     year: "2025",
-    timeline: "Jun. 2025 - Present",
-    jobTitle: "AI Software Engineer",
-    description: "Building an AI-powered investment research and portfolio platform.",
+    timeline: "Jun. 2025 - Nov. 2025",
+    jobTitle: "Software Engineering Intern",
+    description: "Built an AI-powered investment research and portfolio platform.",
     image: "./images/EncoreHero.webp",
     tech: "TypeScript, React, Node.js, AI Integration, PDF Processing, Tailwind CSS"
   }
