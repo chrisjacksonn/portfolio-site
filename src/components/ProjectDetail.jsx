@@ -77,10 +77,6 @@ const ProjectDetail = ({ project, onBack }) => {
               <h4>Timeline</h4>
               <p style={{ whiteSpace: 'pre-line' }}>{project.timeline || project.year}</p>
             </div>
-            <div className="detail-meta-group">
-              <h4>Role</h4>
-              <p>{project.jobTitle}</p>
-            </div>
             {project.id === 1 && (
               <div className="detail-meta-group">
                 <h4>Research</h4>
