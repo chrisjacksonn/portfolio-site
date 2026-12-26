@@ -369,8 +369,6 @@ const ProjectDetail = ({ project, onBack }) => {
                   overflow: 'hidden',
                   borderRadius: '8px',
                   border: '1px solid rgba(255, 255, 255, 0.2)',
-                  boxShadow: '0 0 20px rgba(255, 255, 255, 0.15), 0 0 40px rgba(255, 255, 255, 0.08), 0 0 60px rgba(255, 255, 255, 0.05)',
-                  filter: 'drop-shadow(0 0 10px rgba(255, 255, 255, 0.15))'
                 }}>
                   <video
                     controls
@@ -479,8 +477,6 @@ const ProjectDetail = ({ project, onBack }) => {
                   overflow: 'hidden',
                   borderRadius: '8px',
                   border: '1px solid rgba(255, 255, 255, 0.2)',
-                  boxShadow: '0 0 20px rgba(255, 255, 255, 0.15), 0 0 40px rgba(255, 255, 255, 0.08), 0 0 60px rgba(255, 255, 255, 0.05)',
-                  filter: 'drop-shadow(0 0 10px rgba(255, 255, 255, 0.15))'
                 }}>
                   <video
                     autoPlay
@@ -512,8 +508,6 @@ const ProjectDetail = ({ project, onBack }) => {
                   overflow: 'hidden',
                   borderRadius: '8px',
                   border: '1px solid rgba(255, 255, 255, 0.2)',
-                  boxShadow: '0 0 20px rgba(255, 255, 255, 0.15), 0 0 40px rgba(255, 255, 255, 0.08), 0 0 60px rgba(255, 255, 255, 0.05)',
-                  filter: 'drop-shadow(0 0 10px rgba(255, 255, 255, 0.15))'
                 }}>
                   <video
                     autoPlay
@@ -604,8 +598,6 @@ const ProjectDetail = ({ project, onBack }) => {
                     maxWidth: '750px',
                     borderRadius: '8px',
                     border: '1px solid rgba(255, 255, 255, 0.2)',
-                    boxShadow: '0 0 20px rgba(255, 255, 255, 0.15), 0 0 40px rgba(255, 255, 255, 0.08)',
-                    filter: 'drop-shadow(0 0 10px rgba(255, 255, 255, 0.15))'
                   }}
                 />
               </div>
