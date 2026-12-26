@@ -56,7 +56,6 @@ body {
 .navbar {
   position: static; /* Let navbar scroll away */
   background: rgba(10, 10, 10, 0.95);
-  backdrop-filter: blur(10px);
   z-index: 1000;
   padding: 1rem 0;
 }
