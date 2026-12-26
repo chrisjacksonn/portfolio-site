@@ -1,6 +1,16 @@
 import React from 'react'
 import ProjectCard from './ProjectCard'
 
+// Builds a srcset from a 1200px-wide variant and the full-size file, so phones
+// and standard-density screens fetch the smaller one. encodeURI because two
+// filenames contain spaces, which would otherwise end the URL inside a srcset.
+export const srcSetFor = (small, full, fullWidth) =>
+  `${encodeURI(small)} 1200w, ${encodeURI(full)} ${fullWidth}w`
+
+// Detail hero images run close to full width on phones and are capped around
+// 900-1100px on desktop. Shared so the hover prefetch picks the same file.
+export const detailSizes = '(max-width: 768px) 100vw, min(75vw, 1100px)'
+
 export const projectsData = [
   {
     id: 7,
@@ -10,7 +20,11 @@ export const projectsData = [
     jobTitle: "Software Engineering Intern",
     description: "Worked on Shop Campaigns, Shopify's pay-per-sale customer acquisition product.",
     image: "/images/ShopifyBg.webp",
-    detailImage: "/images/ShopifyLaptop.webp"
+    imageSmall: "/images/ShopifyBg-1200.webp",
+    imageWidth: 2000,
+    detailImage: "/images/ShopifyLaptop.webp",
+    detailImageSmall: "/images/ShopifyLaptop-1200.webp",
+    detailImageWidth: 1952
   },
   {
     id: 1,
@@ -20,7 +34,11 @@ export const projectsData = [
     jobTitle: "Machine Learning Engineer",
     description: "Built FORTif.ai, a multimodal AI platform for safer independent living.",
     image: "/images/WataiHero.webp",
+    imageSmall: "/images/WataiHero-1200.webp",
+    imageWidth: 2000,
     detailImage: "/images/WataiMonitor.webp",
+    detailImageSmall: "/images/WataiMonitor-1200.webp",
+    detailImageWidth: 2326,
     tech: "Python, LLMs, RAG, Gemini, Weaviate, Computer Vision, YOLOv8, SAM3, FastAPI, Twilio"
   },
   {
@@ -31,7 +49,11 @@ export const projectsData = [
     jobTitle: "Personal Project",
     description: "An academic tracker with an AI syllabus parser that manages courses and calculates GPAs.",
     image: "/images/GradePadBg (0.0).webp",
+    imageSmall: "/images/GradePadBg-1200.webp",
+    imageWidth: 1526,
     detailImage: "/images/GradePadbgPP (3).webp",
+    detailImageSmall: "/images/GradePadbgPP-1200.webp",
+    detailImageWidth: 2200,
     tech: "HTML, CSS, JavaScript, Firebase, Firestore, AI Parsing"
   },
   {
@@ -42,7 +64,11 @@ export const projectsData = [
     jobTitle: "Software Engineering Intern",
     description: "Two internships spanning software engineering and product management.",
     image: "/images/QQuoteBg.webp",
+    imageSmall: "/images/QQuoteBg-1200.webp",
+    imageWidth: 2000,
     detailImage: "/images/QQuoteLaptop.webp",
+    detailImageSmall: "/images/QQuoteLaptop-1200.webp",
+    detailImageWidth: 1934,
     tech: "PHP, SQL, Postman, Swagger, Figma, Product Management, Power BI, RUM Tracking"
   },
   {
@@ -53,7 +79,11 @@ export const projectsData = [
     jobTitle: "Software Engineering Intern",
     description: "Developed subscription paywall system for Canada's first AI-powered dietary marketplace.",
     image: "/images/AeonHero.webp",
+    imageSmall: "/images/AeonHero-1200.webp",
+    imageWidth: 2000,
     detailImage: "/images/AeonPhones.webp",
+    detailImageSmall: "/images/AeonPhones-1200.webp",
+    detailImageWidth: 2708,
     tech: "React.js, Stripe, Firebase, Figma, API Integration, Payment Systems, Subscription Management, UX Design"
   },
   {
@@ -64,7 +94,11 @@ export const projectsData = [
     jobTitle: "Software Engineering Intern",
     description: "Built an investment research and portfolio platform with AI research tools.",
     image: "/images/EncoreHero.webp",
+    imageSmall: "/images/EncoreHero-1200.webp",
+    imageWidth: 2000,
     detailImage: "/images/EncoreDesk.webp",
+    detailImageSmall: "/images/EncoreDesk-1200.webp",
+    detailImageWidth: 2094,
     tech: "TypeScript, React, Node.js, AI Integration, PDF Processing, Tailwind CSS"
   }
 ]
@@ -73,8 +107,8 @@ const Projects = ({ onProjectClick }) => {
   return (
     <section className="projects">
       <div className="projects-grid">
-        {projectsData.map(project => (
-          <ProjectCard key={project.id} project={project} onProjectClick={onProjectClick} />
+        {projectsData.map((project, index) => (
+          <ProjectCard key={project.id} project={project} onProjectClick={onProjectClick} priority={index < 2} />
         ))}
       </div>
     </section>

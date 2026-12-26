@@ -1,6 +1,7 @@
 import React, { useEffect, useLayoutEffect, useState } from 'react'
 import DiagramFigure from './DiagramFigure'
 import LazyVideo from './LazyVideo'
+import { srcSetFor, detailSizes } from './Projects'
 
 const ProjectDetail = ({ project, onBack }) => {
   const [showBackToTop, setShowBackToTop] = useState(false)
@@ -64,6 +65,9 @@ const ProjectDetail = ({ project, onBack }) => {
         <div className={`project-detail-image-container project-glow-${project.id} ${project.id === 4 ? 'aeon-detail' : ''} ${project.id === 1 ? 'wat-detail' : ''} ${project.id === 5 ? 'gradepad-detail' : ''} ${project.id === 7 ? 'shopify-detail' : ''} ${project.id === 2 ? 'qquote-detail' : ''} ${project.id === 3 ? 'encore-detail' : ''}`}>
           <img
             src={project.detailImage || project.image}
+            srcSet={project.detailImageSmall ? srcSetFor(project.detailImageSmall, project.detailImage, project.detailImageWidth) : undefined}
+            sizes={project.detailImageSmall ? detailSizes : undefined}
+            fetchpriority="high"
             alt={project.title}
             className={`project-detail-image ${project.id === 4 ? 'aeon-image' : ''} ${project.id === 1 ? 'wat-image' : ''} ${project.id === 5 ? 'gradepad-image' : ''} ${project.id === 7 ? 'shopify-image' : ''} ${project.id === 2 ? 'qquote-image' : ''} ${project.id === 3 ? 'encore-image' : ''}`}
             style={{
@@ -406,6 +410,8 @@ const ProjectDetail = ({ project, onBack }) => {
               <div style={{ marginTop: '1.5rem', marginBottom: '1.5rem' }}>
                 <img
                   src="/images/aeonArchitecture.webp"
+                  loading="lazy"
+                  decoding="async"
                   alt="Aeon Architecture Diagram"
                   style={{
                     width: '100%',

@@ -42,8 +42,20 @@
       "affiliation": { "@type": "CollegeOrUniversity", "name": "University of Waterloo" }
     }
     </script>
-    <link rel="preload" as="image" href="/images/ShopifyBg.webp">
-    <link rel="preload" as="image" href="/images/WataiHero.webp">
+    <script>
+      // Start the first row of home images early, only on the home page, and
+      // with the same srcset and sizes the cards use so nothing downloads twice
+      if (location.pathname === '/') {
+        ['ShopifyBg', 'WataiHero'].forEach(function (name) {
+          var link = document.createElement('link')
+          link.rel = 'preload'
+          link.as = 'image'
+          link.setAttribute('imagesrcset', '/images/' + name + '-1200.webp 1200w, /images/' + name + '.webp 2000w')
+          link.setAttribute('imagesizes', '(max-width: 768px) 100vw, 50vw')
+          document.head.appendChild(link)
+        })
+      }
+    </script>
     <link rel="preload" as="font" type="font/woff2" href="/src/assets/fonts/inter-latin.woff2" crossorigin>
     <title>Chris Jackson</title>
   </head>
