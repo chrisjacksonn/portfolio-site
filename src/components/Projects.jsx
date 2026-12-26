@@ -9,7 +9,7 @@ export const projectsData = [
     timeline: "May 2026 - Aug. 2026",
     jobTitle: "Software Engineering Intern",
     description: "Worked on Shop Campaigns, Shopify's pay-per-sale customer acquisition product.",
-    image: "./images/ShopifyBg.webp"
+    image: "/images/ShopifyBg.webp"
   },
   {
     id: 1,
@@ -18,7 +18,7 @@ export const projectsData = [
     timeline: "Sep. 2025 - May 2026",
     jobTitle: "Machine Learning Engineer",
     description: "Built FORTif.ai, a multimodal AI platform for safer independent living.",
-    image: "./images/WataiHero.webp",
+    image: "/images/WataiHero.webp",
     tech: "Python, LLMs, RAG, Gemini, Weaviate, Computer Vision, YOLOv8, SAM3, FastAPI, Twilio"
   },
   {
@@ -28,7 +28,7 @@ export const projectsData = [
     timeline: "Jan. 2025 - Apr. 2025",
     jobTitle: "Personal Project",
     description: "An academic tracker with an AI syllabus parser that manages courses and calculates GPAs.",
-    image: "./images/GradePadBg (0.0).webp",
+    image: "/images/GradePadBg (0.0).webp",
     tech: "HTML, CSS, JavaScript, Firebase, Firestore, AI Parsing"
   },
   {
@@ -38,7 +38,7 @@ export const projectsData = [
     timeline: "Jan. - Apr. 2025\nSep. - Dec. 2025",
     jobTitle: "Software Engineering Intern",
     description: "Two internships spanning software engineering and product management.",
-    image: "./images/QQuoteBg.webp",
+    image: "/images/QQuoteBg.webp",
     tech: "PHP, SQL, Postman, Swagger, Figma, Product Management, Power BI, RUM Tracking"
   },
   {
@@ -48,7 +48,7 @@ export const projectsData = [
     timeline: "Jun. 2025 - Aug. 2025",
     jobTitle: "Software Engineering Intern",
     description: "Developed subscription paywall system for Canada's first AI-powered dietary marketplace.",
-    image: "./images/AeonHero.webp",
+    image: "/images/AeonHero.webp",
     tech: "React.js, Stripe, Firebase, Figma, API Integration, Payment Systems, Subscription Management, UX Design"
   },
   {
@@ -58,7 +58,7 @@ export const projectsData = [
     timeline: "Jun. 2025 - Nov. 2025",
     jobTitle: "Software Engineering Intern",
     description: "Built an investment research and portfolio platform with AI research tools.",
-    image: "./images/EncoreHero.webp",
+    image: "/images/EncoreHero.webp",
     tech: "TypeScript, React, Node.js, AI Integration, PDF Processing, Tailwind CSS"
   }
 ]

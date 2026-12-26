@@ -23,8 +23,8 @@ function App() {
     if (document.fonts && document.fonts.ready) {
       const waitForFirstRowImages = async () => {
         const imageUrls = [
-          './images/ShopifyBg.webp',
-          './images/WataiHero.webp'
+          '/images/ShopifyBg.webp',
+          '/images/WataiHero.webp'
         ]
         const decodeOne = (src) => new Promise((resolve) => {
           const img = new Image()
@@ -108,12 +108,12 @@ function App() {
     if (isLoading) return
     if (navigator.connection && navigator.connection.saveData) return
     const detailImages = [
-      './images/ShopifyLaptop.webp',
-      './images/WataiMonitor.webp',
-      './images/QQuoteLaptop.webp',
-      './images/EncoreDesk.webp',
-      './images/AeonPhones.webp',
-      './images/GradePadbgPP (3).webp'
+      '/images/ShopifyLaptop.webp',
+      '/images/WataiMonitor.webp',
+      '/images/QQuoteLaptop.webp',
+      '/images/EncoreDesk.webp',
+      '/images/AeonPhones.webp',
+      '/images/GradePadbgPP (3).webp'
     ]
     const warm = () => {
       detailImages.forEach((src) => {

@@ -62,7 +62,7 @@ const ProjectDetail = ({ project, onBack }) => {
 
         <div className={`project-detail-image-container project-glow-${project.id} ${project.id === 4 ? 'aeon-detail' : ''} ${project.id === 1 ? 'wat-detail' : ''} ${project.id === 5 ? 'gradepad-detail' : ''} ${project.id === 7 ? 'shopify-detail' : ''} ${project.id === 2 ? 'qquote-detail' : ''} ${project.id === 3 ? 'encore-detail' : ''}`}>
           <img
-            src={project.id === 7 ? './images/ShopifyLaptop.webp' : project.id === 2 ? './images/QQuoteLaptop.webp' : project.id === 1 ? './images/WataiMonitor.webp' : project.id === 3 ? './images/EncoreDesk.webp' :project.id === 4 ? './images/AeonPhones.webp' : project.id === 5 ? './images/GradePadbgPP (3).webp' : project.image}
+            src={project.id === 7 ? '/images/ShopifyLaptop.webp' : project.id === 2 ? '/images/QQuoteLaptop.webp' : project.id === 1 ? '/images/WataiMonitor.webp' : project.id === 3 ? '/images/EncoreDesk.webp' :project.id === 4 ? '/images/AeonPhones.webp' : project.id === 5 ? '/images/GradePadbgPP (3).webp' : project.image}
             alt={project.title}
             className={`project-detail-image ${project.id === 4 ? 'aeon-image' : ''} ${project.id === 1 ? 'wat-image' : ''} ${project.id === 5 ? 'gradepad-image' : ''} ${project.id === 7 ? 'shopify-image' : ''} ${project.id === 2 ? 'qquote-image' : ''} ${project.id === 3 ? 'encore-image' : ''}`}
             style={{
@@ -109,7 +109,7 @@ const ProjectDetail = ({ project, onBack }) => {
               <h5>System Architecture</h5>
               <p>The system I worked on composes branded overlay images onto product photos and serves them through a partner product feed. It splits into three layers that stay out of each other's way: <strong>authoring</strong>, where an operator imports a vector design and locks a revision; a <strong>render engine</strong> that runs off the request path as one idempotent job per item; and <strong>feed serving</strong>, which does a single bounded index lookup and nothing else.</p>
               <DiagramFigure
-                src="./images/shopify-architecture.svg"
+                src="/images/shopify-architecture.svg"
                 alt="System Architecture"
                 caption="Three layers, with the render engine deliberately sitting between authoring and serving so neither one blocks on rasterization."
               />
@@ -120,7 +120,7 @@ const ProjectDetail = ({ project, onBack }) => {
               <h5>Invariants and Edge Cases</h5>
               <p>Most of the real work was in the edge cases. Every image gets a <strong>composition digest</strong> that decides whether it needs rendering at all, and what that digest includes, or deliberately leaves out, sets how much re-rendering a small change causes. Referencing the product image by path and version instead of by URL means a CDN change doesn't invalidate every digest. Leaving placement out of the identity means unbinding and rebinding doesn't force a full re-render.</p>
               <DiagramFigure
-                src="./images/shopify-invariants.svg"
+                src="/images/shopify-invariants.svg"
                 alt="Invariants and Edge Cases"
                 caption="The dark spine is the happy path. Each branch is a rule, paired with the specific failure it exists to prevent."
               />
@@ -420,7 +420,7 @@ const ProjectDetail = ({ project, onBack }) => {
               <p>We designed the system architecture around three services: Firebase for authentication, Stripe for payments, and Firestore as the primary database, covering everything from registration to subscription management to content access control.</p>
               <div style={{ marginTop: '1.5rem', marginBottom: '1.5rem' }}>
                 <img
-                  src="./images/aeonArchitecture.webp"
+                  src="/images/aeonArchitecture.webp"
                   alt="Aeon Architecture Diagram"
                   style={{
                     width: '100%',
