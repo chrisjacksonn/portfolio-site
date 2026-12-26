@@ -7,7 +7,12 @@
 //    Inside an <img> that caps the used width at 1:1, so magnifying past 100%
 //    silently does nothing however wide the element is told to be.
 //
-// Both transforms are idempotent, so re-running is safe.
+// 3. Coordinates come out with up to 13 decimal places. Rounding geometry
+//    attributes to two places is invisible at any zoom the overlay allows and
+//    takes roughly a third off the file. Text content, styles and the viewBox
+//    are left alone.
+//
+// All three transforms are idempotent, so re-running is safe.
 import { readFileSync, writeFileSync } from 'node:fs'
 
 const files = [
@@ -41,6 +46,16 @@ for (const file of files) {
   if (/max-width:\s*[\d.]+px;?\s*/.test(root)) {
     svg = svg.replace(root, root.replace(/max-width:\s*[\d.]+px;?\s*/, ''))
     notes.push('removed root max-width cap')
+  }
+
+  const geometry = /\b(d|points|transform|x|y|x1|y1|x2|y2|cx|cy|r|rx|ry|width|height)="([^"]*)"/g
+  const rounded = svg.replace(geometry, (match, name, value) => {
+    const next = value.replace(/-?\d+\.\d{3,}/g, (number) => String(Number(Number(number).toFixed(2))))
+    return next === value ? match : `${name}="${next}"`
+  })
+  if (rounded !== svg) {
+    notes.push(`rounded coordinates, ${original.length} to ${rounded.length} bytes`)
+    svg = rounded
   }
 
   if (!notes.length) {
