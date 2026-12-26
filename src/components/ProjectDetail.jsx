@@ -139,29 +139,14 @@ const ProjectDetail = ({ project, onBack }) => {
               <p>FORTif.ai helps seniors live independently, safely, for longer. Roughly one in five Canadians is now 65 or older, falls are the leading cause of injury-related hospitalizations, and 20-30% of seniors experience at least one fall every year. Most existing tools react after an accident happens. We built a platform that works to prevent them, integrating three subsystems:</p>
               <div className="feature-tiles">
                 <div className="tile">
-                  <div className="chip">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                      <path d="M12,9A3,3 0 0,0 9,12A3,3 0 0,0 12,15A3,3 0 0,0 15,12A3,3 0 0,0 12,9M12,17A5,5 0 0,1 7,12A5,5 0 0,1 12,7A5,5 0 0,1 17,12A5,5 0 0,1 12,17M12,4.5C7,4.5 2.73,7.61 1,12C2.73,16.39 7,19.5 12,19.5C17,19.5 21.27,16.39 23,12C21.27,7.61 17,4.5 12,4.5Z" />
-                    </svg>
-                  </div>
                   <h5>Hazard Detection</h5>
                   <p>A vision-language model that watches camera frames for tripping hazards and sends real-time, actionable alerts</p>
                 </div>
                 <div className="tile">
-                  <div className="chip">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                      <path d="M20,2H4A2,2 0 0,0 2,4V22L6,18H20A2,2 0 0,0 22,16V4A2,2 0 0,0 20,2Z" />
-                    </svg>
-                  </div>
                   <h5>Empathetic Chatbot</h5>
                   <p>A RAG-powered companion for reminders, wellness check-ins, and warm, contextual conversation by voice or text</p>
                 </div>
                 <div className="tile">
-                  <div className="chip">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                      <path d="M12,3C7.58,3 4,4.79 4,7C4,9.21 7.58,11 12,11C16.42,11 20,9.21 20,7C20,4.79 16.42,3 12,3M4,9V12C4,14.21 7.58,16 12,16C16.42,16 20,14.21 20,12V9C20,11.21 16.42,13 12,13C7.58,13 4,11.21 4,9M4,14V17C4,19.21 7.58,21 12,21C16.42,21 20,19.21 20,17V14C20,16.21 16.42,18 12,18C7.58,18 4,16.21 4,14Z" />
-                    </svg>
-                  </div>
                   <h5>Memory Management</h5>
                   <p>A vector database of patient-specific memories that keeps conversations contextual, designed for users with cognitive impairments</p>
                 </div>
@@ -412,38 +397,18 @@ const ProjectDetail = ({ project, onBack }) => {
               <h5>What I Built</h5>
               <div className="feature-tiles">
                 <div className="tile">
-                  <div className="chip">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                      <path d="M20.71,4.63L19.37,3.29C19,2.9 18.35,2.9 17.96,3.29L9,12.25L11.75,15L20.71,6.04C21.1,5.65 21.1,5 20.71,4.63M7,14A3,3 0 0,0 4,17C4,18.31 2.84,19 2,19C2.92,20.22 4.5,21 6,21A4,4 0 0,0 10,17A3,3 0 0,0 7,14Z" />
-                    </svg>
-                  </div>
                   <h5>Front-End Design & UX</h5>
                   <p>Paywall UI and subscription flows, designed in Figma and iterated with the team</p>
                 </div>
                 <div className="tile">
-                  <div className="chip">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                      <path d="M12,3C7.58,3 4,4.79 4,7C4,9.21 7.58,11 12,11C16.42,11 20,9.21 20,7C20,4.79 16.42,3 12,3M4,9V12C4,14.21 7.58,16 12,16C16.42,16 20,14.21 20,12V9C20,11.21 16.42,13 12,13C7.58,13 4,11.21 4,9M4,14V17C4,19.21 7.58,21 12,21C16.42,21 20,19.21 20,17V14C20,16.21 16.42,18 12,18C7.58,18 4,16.21 4,14Z" />
-                    </svg>
-                  </div>
                   <h5>Stripe & Firebase Integration</h5>
                   <p>Stripe payments wired to Firebase auth, taken all the way through deployment</p>
                 </div>
                 <div className="tile">
-                  <div className="chip">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                      <path d="M20,8H4V6H20M20,18H4V12H20M20,4H4C2.89,4 2,4.89 2,6V18A2,2 0 0,0 4,20H20A2,2 0 0,0 22,18V6C22,4.89 21.1,4 20,4Z" />
-                    </svg>
-                  </div>
                   <h5>Paywall Implementation</h5>
                   <p>Access control logic for subscription tiers with feature gating and research on paywall best practices</p>
                 </div>
                 <div className="tile">
-                  <div className="chip">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                      <path d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z" />
-                    </svg>
-                  </div>
                   <h5>Testing & Documentation</h5>
                   <p>Scenario walkthrough videos and developer docs for paywall setup and maintenance</p>
                 </div>
