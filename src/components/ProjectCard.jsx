@@ -1,8 +1,14 @@
 import React from 'react'
-import { srcSetFor, detailSizes } from './Projects'
+import { srcSetFor, detailSizes, slugFor } from './Projects'
 
 const ProjectCard = ({ project, onProjectClick, onProjectIntent, priority }) => {
-  const handleImageClick = () => {
+  const href = `/${slugFor(project)}`
+
+  // A plain click swaps to the project in place. Modified clicks (new tab,
+  // new window, download) are left to the browser, which follows the href.
+  const handleClick = (event) => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    event.preventDefault()
     onProjectClick(project)
   }
 
@@ -20,7 +26,9 @@ const ProjectCard = ({ project, onProjectClick, onProjectIntent, priority }) => 
 
   return (
     <div className={`project-card project-${project.id}`} onMouseEnter={warmDetailImage} onTouchStart={warmDetailImage}>
-      <div className="project-image" onClick={handleImageClick}>
+      {/* The title link below is the one keyboards and screen readers use,
+          so this duplicate is kept out of the tab order */}
+      <a className="project-image" href={href} onClick={handleClick} tabIndex={-1} aria-hidden="true">
         <img
           src={project.image}
           srcSet={srcSetFor(project.imageSmall, project.image, project.imageWidth)}
@@ -30,11 +38,11 @@ const ProjectCard = ({ project, onProjectClick, onProjectIntent, priority }) => 
           loading={priority ? 'eager' : 'lazy'}
           fetchpriority={priority ? 'high' : 'auto'}
         />
-      </div>
+      </a>
       {/* Meta panel only on detail page */}
       <div className="project-info">
         <h3 className="project-title">
-          {project.title} <span className="year-separator">— {project.year}</span>
+          <a href={href} onClick={handleClick} onFocus={warmDetailImage}>{project.title}</a> <span className="year-separator">— {project.year}</span>
         </h3>
         <p className="project-description">
           {project.description}

@@ -1,21 +1,11 @@
 import React, { useState, useEffect, useLayoutEffect, useRef, lazy, Suspense } from 'react'
 import Header from './components/Header'
-import Projects, { projectsData } from './components/Projects'
+import Projects, { projectsData, slugFor } from './components/Projects'
 
 // The project pages are most of the app's own code and are only needed after
 // a click or a deep link, so they load as a separate chunk
 const loadProjectDetail = () => import('./components/ProjectDetail')
 const ProjectDetail = lazy(loadProjectDetail)
-
-// Custom URL slugs for specific projects
-const customSlugs = {
-  2: 'qquote', // QQuote (both 2025 terms)
-  3: 'encore-financial', // Encore Financial Ltd
-  4: 'aeon' // Aeon Stellar Commerce
-}
-
-const slugFor = (project) =>
-  customSlugs[project.id] || project.title.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '')
 
 // The project a deep link points at, if any
 const projectFromPath = () => {

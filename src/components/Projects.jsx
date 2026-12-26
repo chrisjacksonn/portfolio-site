@@ -103,6 +103,16 @@ export const projectsData = [
   }
 ]
 
+// Custom URL slugs for specific projects
+const customSlugs = {
+  2: 'qquote', // QQuote (both 2025 terms)
+  3: 'encore-financial', // Encore Financial Ltd
+  4: 'aeon' // Aeon Stellar Commerce
+}
+
+export const slugFor = (project) =>
+  customSlugs[project.id] || project.title.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '')
+
 const Projects = ({ onProjectClick, onProjectIntent }) => {
   return (
     <section className="projects">
