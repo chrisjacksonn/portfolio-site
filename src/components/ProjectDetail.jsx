@@ -1,5 +1,6 @@
 import React, { useEffect, useLayoutEffect, useState } from 'react'
 import DiagramFigure from './DiagramFigure'
+import LazyVideo from './LazyVideo'
 
 const ProjectDetail = ({ project, onBack }) => {
   const [showBackToTop, setShowBackToTop] = useState(false)
@@ -265,6 +266,8 @@ const ProjectDetail = ({ project, onBack }) => {
                     controls
                     playsInline
                     muted
+                    preload="none"
+                    poster="/images/gp-parsing-poster.webp"
                     style={{ width: '100%', height: '100%', objectFit: 'contain' }}
                   >
                     <source src="/videos/GPparsing.mp4" type="video/mp4" />
@@ -327,20 +330,11 @@ const ProjectDetail = ({ project, onBack }) => {
                   borderRadius: '8px',
                   border: '1px solid rgba(255, 255, 255, 0.2)',
                 }}>
-                  <video
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    style={{
-                      width: '100%',
-                      height: '100%',
-                      objectFit: 'cover',
-                      objectPosition: 'center'
-                    }}
-                  >
-                    <source src="/videos/SampleCarousel.mp4" type="video/mp4" />
-                  </video>
+                  <LazyVideo
+                    src="/videos/sample-carousel.mp4"
+                    poster="/images/sample-carousel-poster.webp"
+                    style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center' }}
+                  />
                 </div>
               </div>
             </div>
@@ -358,20 +352,11 @@ const ProjectDetail = ({ project, onBack }) => {
                   borderRadius: '8px',
                   border: '1px solid rgba(255, 255, 255, 0.2)',
                 }}>
-                  <video
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    style={{
-                      width: '100%',
-                      height: '100%',
-                      objectFit: 'cover',
-                      objectPosition: 'center'
-                    }}
-                  >
-                    <source src="/videos/Deep Research.mp4" type="video/mp4" />
-                  </video>
+                  <LazyVideo
+                    src="/videos/deep-research.mp4"
+                    poster="/images/deep-research-poster.webp"
+                    style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center' }}
+                  />
                 </div>
               </div>
             </div>
