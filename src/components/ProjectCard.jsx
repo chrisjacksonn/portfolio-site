@@ -1,8 +1,10 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { srcSetFor, detailSizes, slugFor } from './Projects'
 
 const ProjectCard = ({ project, onProjectClick, onProjectIntent, priority }) => {
   const href = `/${slugFor(project)}`
+  // Lets the stylesheet stop the placeholder shimmer once the image is in
+  const [loaded, setLoaded] = useState(false)
 
   // A plain click swaps to the project in place. Modified clicks (new tab,
   // new window, download) are left to the browser, which follows the href.
@@ -28,12 +30,14 @@ const ProjectCard = ({ project, onProjectClick, onProjectIntent, priority }) => 
     <div className={`project-card project-${project.id}`} onMouseEnter={warmDetailImage} onTouchStart={warmDetailImage}>
       {/* The title link below is the one keyboards and screen readers use,
           so this duplicate is kept out of the tab order */}
-      <a className="project-image" href={href} onClick={handleClick} tabIndex={-1} aria-hidden="true">
+      <a className={`project-image${loaded ? ' is-loaded' : ''}`} href={href} onClick={handleClick} tabIndex={-1} aria-hidden="true">
         <img
           src={project.image}
           srcSet={srcSetFor(project.imageSmall, project.image, project.imageWidth)}
           sizes="(max-width: 768px) 100vw, 50vw"
           alt={project.title}
+          onLoad={() => setLoaded(true)}
+          onError={() => setLoaded(true)}
           decoding="async"
           loading={priority ? 'eager' : 'lazy'}
           fetchpriority={priority ? 'high' : 'auto'}

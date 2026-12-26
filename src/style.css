@@ -1187,6 +1187,11 @@ body {
   z-index: 1;
 }
 
+/* The image covers the shimmer once it loads, so stop animating it */
+.project-image.is-loaded::before {
+  animation: none;
+}
+
 .project-image img {
   position: relative;
   z-index: 2;
