@@ -67,6 +67,8 @@ const ProjectDetail = ({ project, onBack }) => {
             src={project.detailImage || project.image}
             srcSet={project.detailImageSmall ? srcSetFor(project.detailImageSmall, project.detailImage, project.detailImageWidth) : undefined}
             sizes={project.detailImageSmall ? detailSizes : undefined}
+            width={project.detailImageWidth}
+            height={project.detailImageHeight}
             fetchpriority="high"
             alt={project.title}
             className={`project-detail-image ${project.id === 4 ? 'aeon-image' : ''} ${project.id === 1 ? 'wat-image' : ''} ${project.id === 5 ? 'gradepad-image' : ''} ${project.id === 7 ? 'shopify-image' : ''} ${project.id === 2 ? 'qquote-image' : ''} ${project.id === 3 ? 'encore-image' : ''}`}
@@ -115,6 +117,8 @@ const ProjectDetail = ({ project, onBack }) => {
               <p>The system I worked on composes branded overlay images onto product photos and serves them through a partner product feed. It splits into three layers that stay out of each other's way: <strong>authoring</strong>, where an operator imports a vector design and locks a revision; a <strong>render engine</strong> that runs off the request path as one idempotent job per item; and <strong>feed serving</strong>, which does a single bounded index lookup and nothing else.</p>
               <DiagramFigure
                 src="/images/shopify-architecture.svg"
+                width={6080}
+                height={1619}
                 alt="System Architecture"
                 caption="Three layers, with the render engine deliberately sitting between authoring and serving so neither one blocks on rasterization."
               />
@@ -126,6 +130,8 @@ const ProjectDetail = ({ project, onBack }) => {
               <p>Most of the real work was in the edge cases. Every image gets a <strong>composition digest</strong> that decides whether it needs rendering at all, and what that digest includes, or deliberately leaves out, sets how much re-rendering a small change causes. Referencing the product image by path and version instead of by URL means a CDN change doesn't invalidate every digest. Leaving placement out of the identity means unbinding and rebinding doesn't force a full re-render.</p>
               <DiagramFigure
                 src="/images/shopify-invariants.svg"
+                width={3323}
+                height={1501}
                 alt="Invariants and Edge Cases"
                 caption="The dark spine is the happy path. Each branch is a rule, paired with the specific failure it exists to prevent."
               />
@@ -410,11 +416,14 @@ const ProjectDetail = ({ project, onBack }) => {
               <div style={{ marginTop: '1.5rem', marginBottom: '1.5rem' }}>
                 <img
                   src="/images/aeonArchitecture.webp"
+                  width={1000}
+                  height={615}
                   loading="lazy"
                   decoding="async"
                   alt="Aeon Architecture Diagram"
                   style={{
                     width: '100%',
+                    height: 'auto',
                     maxWidth: '750px',
                     borderRadius: '8px',
                     border: '1px solid rgba(255, 255, 255, 0.2)',

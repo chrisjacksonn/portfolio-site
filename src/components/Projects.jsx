@@ -24,7 +24,8 @@ export const projectsData = [
     imageWidth: 2000,
     detailImage: "/images/ShopifyLaptop.webp",
     detailImageSmall: "/images/ShopifyLaptop-1200.webp",
-    detailImageWidth: 1952
+    detailImageWidth: 1952,
+    detailImageHeight: 1376
   },
   {
     id: 1,
@@ -39,6 +40,7 @@ export const projectsData = [
     detailImage: "/images/WataiMonitor.webp",
     detailImageSmall: "/images/WataiMonitor-1200.webp",
     detailImageWidth: 2326,
+    detailImageHeight: 1592,
     tech: "Python, LLMs, RAG, Gemini, Weaviate, Computer Vision, YOLOv8, SAM3, FastAPI, Twilio"
   },
   {
@@ -54,6 +56,7 @@ export const projectsData = [
     detailImage: "/images/GradePadbgPP (3).webp",
     detailImageSmall: "/images/GradePadbgPP-1200.webp",
     detailImageWidth: 2200,
+    detailImageHeight: 1815,
     tech: "HTML, CSS, JavaScript, Firebase, Firestore, AI Parsing"
   },
   {
@@ -69,6 +72,7 @@ export const projectsData = [
     detailImage: "/images/QQuoteLaptop.webp",
     detailImageSmall: "/images/QQuoteLaptop-1200.webp",
     detailImageWidth: 1934,
+    detailImageHeight: 1358,
     tech: "PHP, SQL, Postman, Swagger, Figma, Product Management, Power BI, RUM Tracking"
   },
   {
@@ -84,6 +88,7 @@ export const projectsData = [
     detailImage: "/images/AeonPhones.webp",
     detailImageSmall: "/images/AeonPhones-1200.webp",
     detailImageWidth: 2708,
+    detailImageHeight: 1795,
     tech: "React.js, Stripe, Firebase, Figma, API Integration, Payment Systems, Subscription Management, UX Design"
   },
   {
@@ -99,6 +104,7 @@ export const projectsData = [
     detailImage: "/images/EncoreDesk.webp",
     detailImageSmall: "/images/EncoreDesk-1200.webp",
     detailImageWidth: 2094,
+    detailImageHeight: 1392,
     tech: "TypeScript, React, Node.js, AI Integration, PDF Processing, Tailwind CSS"
   }
 ]

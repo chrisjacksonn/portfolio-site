@@ -24,7 +24,7 @@ const deltaToPixels = (event) => {
 // A wide architecture diagram. Too detailed to read at column width, so the
 // inline version is a preview and the real reading happens in the overlay,
 // where it can be magnified, scrolled and dragged around.
-const DiagramFigure = ({ src, alt, caption }) => {
+const DiagramFigure = ({ src, alt, caption, width, height }) => {
   const [isOpen, setIsOpen] = useState(false)
   const [natural, setNatural] = useState(null)
   // scale is absolute: 1 means one image pixel per screen pixel
@@ -258,6 +258,8 @@ const DiagramFigure = ({ src, alt, caption }) => {
           <img
             src={src}
             alt={alt}
+            width={width}
+            height={height}
             loading="lazy"
             onLoad={(e) => setNatural({ width: e.target.naturalWidth, height: e.target.naturalHeight })}
           />
