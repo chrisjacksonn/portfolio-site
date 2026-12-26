@@ -57,7 +57,7 @@ export const projectsData = [
     year: "2025",
     timeline: "Jun. 2025 - Nov. 2025",
     jobTitle: "Software Engineering Intern",
-    description: "Built an AI-powered investment research and portfolio platform.",
+    description: "Built an investment research and portfolio platform with AI research tools.",
     image: "./images/EncoreHero.webp",
     tech: "TypeScript, React, Node.js, AI Integration, PDF Processing, Tailwind CSS"
   }

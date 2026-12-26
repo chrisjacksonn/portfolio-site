@@ -140,7 +140,7 @@ const ProjectDetail = ({ project, onBack }) => {
 
             <div className="role-subsection">
               <h5>The Project</h5>
-              <p>FORTif.ai helps seniors live independently, safely, for longer. The problem is real: roughly one in five Canadians is now 65 or older, falls are the leading cause of injury-related hospitalizations, and 20-30% of seniors experience at least one fall every year. Most existing tools react after an accident happens. We built a platform that works to prevent them, integrating three subsystems:</p>
+              <p>FORTif.ai helps seniors live independently, safely, for longer. Roughly one in five Canadians is now 65 or older, falls are the leading cause of injury-related hospitalizations, and 20-30% of seniors experience at least one fall every year. Most existing tools react after an accident happens. We built a platform that works to prevent them, integrating three subsystems:</p>
               <div className="feature-tiles">
                 <div className="tile">
                   <div className="chip">
@@ -268,7 +268,7 @@ const ProjectDetail = ({ project, onBack }) => {
               <h5>Database Optimization</h5>
               <p>Two critical graphs in the Reporter platform were taking up to 80 seconds to load: the week-over-week quoting graph and the potential cumulative revenue graph. These graphs were querying massive tables and processing huge amounts of unnecessary data, making the email previews nearly unusable.</p>
               <p>I helped re-architect the schema around purpose-built tables: one holding only the fields the week-over-week graph actually renders, another with the date fields and per-category revenue breakdowns behind the cumulative revenue graph. We also tuned the SQL queries and PHP code sitting on top of them.</p>
-              <p>The results were dramatic: the week-over-week quoting graph improved by an average of <strong>96.33%</strong> (42.78s down to 1.11s in the worst cases), and the potential cumulative revenue graph by <strong>98.73%</strong> (79.73s down to 0.74s).</p>
+              <p>The week-over-week quoting graph improved by an average of <strong>96.33%</strong> (42.78s down to 1.11s in the worst cases), and the potential cumulative revenue graph by <strong>98.73%</strong> (79.73s down to 0.74s).</p>
             </div>
 
             <div className="role-subsection">
@@ -279,7 +279,7 @@ const ProjectDetail = ({ project, onBack }) => {
 
             <div className="role-subsection">
               <h5>The Experience</h5>
-              <p>The winter term gave me real ownership across product management, design, and testing; coming back in the fall, I already knew the team and the product, so I could jump straight into more complex engineering work. Between the two terms I saw the whole picture of how software gets built, from specs and wireframes to APIs and database optimization.</p>
+              <p>The winter term gave me ownership across product management, design, and testing; coming back in the fall, I already knew the team and the product, so I could jump straight into more complex engineering work. Between the two terms I saw the whole picture of how software gets built, from specs and wireframes to APIs and database optimization.</p>
             </div>
           </div>
         )}
@@ -400,7 +400,7 @@ const ProjectDetail = ({ project, onBack }) => {
 
             <div className="role-subsection">
               <h5>Design & UX</h5>
-              <p>I focused on clarity and speed with clean typography, smart spacing, and colour-coded signals for performance. Tables are intentionally minimal and interactive with drag-and-drop, quick add/remove, and collapse/expand features, so managing a course feels fast and frictionless. The dashboard gives an immediate sense of semester progress without digging.</p>
+              <p>I focused on clarity and speed with clean typography, smart spacing, and colour-coded signals for performance. Tables are intentionally minimal and interactive with drag-and-drop, quick add/remove, and collapse/expand features, so managing a course feels fast. The dashboard gives an immediate sense of semester progress without digging.</p>
             </div>
 
 
@@ -618,14 +618,14 @@ const ProjectDetail = ({ project, onBack }) => {
               <h5>Technical Challenges</h5>
               <ul style={{ marginLeft: '1.5rem', marginTop: '0.5rem' }}>
                 <li>I spent over a week studying live paywalls before designing ours, so the flows would follow patterns users already know</li>
-                <li>Stripe integration and deployment took real troubleshooting, testing different approaches until the payment gateway and the deploy pipeline cooperated</li>
+                <li>Stripe integration and deployment took a lot of troubleshooting, testing different approaches until the payment gateway and the deploy pipeline cooperated</li>
                 <li>Stripe price configuration and Firebase security rules were finicky enough to teach me why payment systems need thorough documentation</li>
               </ul>
             </div>
 
             <div className="role-subsection">
               <h5>The Experience</h5>
-              <p>The team at Aeon was small, so I had a lot of ownership and saw how decisions got made quickly. Working directly with Primie gave me real insight into product strategy and how technical decisions impact the business.</p>
+              <p>The team at Aeon was small, so I had a lot of ownership and saw how decisions got made quickly. Working directly with Primie gave me insight into product strategy and how technical decisions impact the business.</p>
             </div>
           </div>
         )}
