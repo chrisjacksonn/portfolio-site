@@ -3,34 +3,41 @@ import Header from './components/Header'
 import Projects, { projectsData } from './components/Projects'
 import ProjectDetail from './components/ProjectDetail'
 
+// Custom URL slugs for specific projects
+const customSlugs = {
+  2: 'qquote', // QQuote (both 2025 terms)
+  3: 'encore-financial', // Encore Financial Ltd
+  4: 'aeon' // Aeon Stellar Commerce
+}
+
+const slugFor = (project) =>
+  customSlugs[project.id] || project.title.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '')
+
+// The project a deep link points at, if any
+const projectFromPath = () => {
+  const path = window.location.pathname.replace(/^\/+|\/+$/g, '')
+  if (!path) return null
+  // Old links to the two separate QQuote pages land on the merged one
+  const normalizedPath = (path === 'qquote1' || path === 'qquote2') ? 'qquote' : path
+  return projectsData.find(p => slugFor(p) === normalizedPath) || null
+}
+
 function App() {
-  const [selectedProject, setSelectedProject] = useState(null)
+  // Resolved during the first render so a deep link never flashes the home page
+  const [selectedProject, setSelectedProject] = useState(projectFromPath)
   // Home scroll position saved when a project is opened, restored on back
   const savedHomeScroll = useRef(0)
   const pendingHomeScroll = useRef(null)
+
+  // Title for a deep-linked project
+  useEffect(() => {
+    if (selectedProject) document.title = `Chris Jackson | ${selectedProject.title}`
+  }, [])
 
   // Disable browser scroll restoration
   useEffect(() => {
     if ('scrollRestoration' in window.history) {
       window.history.scrollRestoration = 'manual'
-    }
-  }, [])
-
-  // On first load, if URL is a deep link, open the matching project
-  useEffect(() => {
-    const path = window.location.pathname.replace(/^\/+/, '')
-    if (!path) return
-    const customSlugs = { 2: 'qquote', 3: 'encore-financial', 4: 'aeon' }
-    const slugify = (title) => title.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '')
-    // Old links to the two separate QQuote pages land on the merged one
-    const normalizedPath = (path === 'qquote1' || path === 'qquote2') ? 'qquote' : path
-    const match = projectsData.find(p => {
-      const expected = customSlugs[p.id] || slugify(p.title)
-      return expected === normalizedPath
-    })
-    if (match) {
-      setSelectedProject(match)
-      document.title = `Chris Jackson | ${match.title}`
     }
   }, [])
 
@@ -56,32 +63,6 @@ function App() {
     }
   }, [])
 
-  // Once the page has settled, quietly warm the cache with the
-  // project detail images so opening any project feels instant
-  useEffect(() => {
-    if (navigator.connection && navigator.connection.saveData) return
-    const detailImages = [
-      '/images/ShopifyLaptop.webp',
-      '/images/WataiMonitor.webp',
-      '/images/QQuoteLaptop.webp',
-      '/images/EncoreDesk.webp',
-      '/images/AeonPhones.webp',
-      '/images/GradePadbgPP (3).webp'
-    ]
-    const warm = () => {
-      detailImages.forEach((src) => {
-        const img = new Image()
-        img.src = src
-      })
-    }
-    if ('requestIdleCallback' in window) {
-      const id = window.requestIdleCallback(warm, { timeout: 4000 })
-      return () => window.cancelIdleCallback(id)
-    }
-    const timer = setTimeout(warm, 2500)
-    return () => clearTimeout(timer)
-  }, [])
-
   // Restore home scroll position after returning from a project detail
   useLayoutEffect(() => {
     if (selectedProject === null && pendingHomeScroll.current !== null) {
@@ -95,14 +76,7 @@ function App() {
     // Remember where the user was on the home page
     savedHomeScroll.current = window.scrollY
     setSelectedProject(project)
-    // Custom URL slugs for specific projects
-    const customSlugs = {
-      2: 'qquote', // QQuote (both 2025 terms)
-      3: 'encore-financial', // Encore Financial Ltd
-      4: 'aeon' // Aeon Stellar Commerce
-    }
-    // Create URL-friendly slug from project title
-    const urlSlug = customSlugs[project.id] || project.title.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '')
+    const urlSlug = slugFor(project)
     // Push state to browser history so back button works
     window.history.pushState({ project }, '', `/${urlSlug}`)
     // Update browser title
