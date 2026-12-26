@@ -1,7 +1,11 @@
-import React, { useState, useEffect, useLayoutEffect, useRef } from 'react'
+import React, { useState, useEffect, useLayoutEffect, useRef, lazy, Suspense } from 'react'
 import Header from './components/Header'
 import Projects, { projectsData } from './components/Projects'
-import ProjectDetail from './components/ProjectDetail'
+
+// The project pages are most of the app's own code and are only needed after
+// a click or a deep link, so they load as a separate chunk
+const loadProjectDetail = () => import('./components/ProjectDetail')
+const ProjectDetail = lazy(loadProjectDetail)
 
 // Custom URL slugs for specific projects
 const customSlugs = {
@@ -98,13 +102,17 @@ function App() {
   }
 
   if (selectedProject) {
-    return <ProjectDetail project={selectedProject} onBack={handleBack} />
+    return (
+      <Suspense fallback={null}>
+        <ProjectDetail project={selectedProject} onBack={handleBack} />
+      </Suspense>
+    )
   }
 
   return (
     <div className="app">
       <Header />
-      <Projects onProjectClick={handleProjectClick} />
+      <Projects onProjectClick={handleProjectClick} onProjectIntent={loadProjectDetail} />
     </div>
   )
 }

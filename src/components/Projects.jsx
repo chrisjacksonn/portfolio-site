@@ -103,12 +103,12 @@ export const projectsData = [
   }
 ]
 
-const Projects = ({ onProjectClick }) => {
+const Projects = ({ onProjectClick, onProjectIntent }) => {
   return (
     <section className="projects">
       <div className="projects-grid">
         {projectsData.map((project, index) => (
-          <ProjectCard key={project.id} project={project} onProjectClick={onProjectClick} priority={index < 2} />
+          <ProjectCard key={project.id} project={project} onProjectClick={onProjectClick} onProjectIntent={onProjectIntent} priority={index < 2} />
         ))}
       </div>
     </section>

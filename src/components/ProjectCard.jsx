@@ -1,14 +1,16 @@
 import React from 'react'
 import { srcSetFor, detailSizes } from './Projects'
 
-const ProjectCard = ({ project, onProjectClick, priority }) => {
+const ProjectCard = ({ project, onProjectClick, onProjectIntent, priority }) => {
   const handleImageClick = () => {
     onProjectClick(project)
   }
 
-  // Fetch this project's detail image once the visitor shows interest,
-  // so opening it feels instant without preloading every project up front
+  // Fetch this project's detail image and the project page code once the
+  // visitor shows interest, so opening it feels instant without preloading
+  // every project up front
   const warmDetailImage = () => {
+    if (onProjectIntent) onProjectIntent()
     if (!project.detailImage) return
     const img = new Image()
     img.sizes = detailSizes
