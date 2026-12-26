@@ -107,7 +107,7 @@ const ProjectDetail = ({ project, onBack }) => {
         {project.id === 7 && (
           <div className="about-this-role-section">
             <h4>About This Role</h4>
-            <p>I spent a 2026 work term at Shopify as a <strong>Software Engineering Intern</strong> on the <strong>Ads Channels</strong> team, working on <a href="https://www.shopify.com/ca/shop-campaigns" target="_blank" rel="noopener noreferrer" className="team-member-link">Shop Campaigns</a>, Shopify's customer acquisition product. Merchants set a target cost per acquisition and pay only when a shopper actually buys, and the system places ads across the Shop app, the Shopify Product Network, and external channels like Meta, Google, and ChatGPT. The product has driven over 10 million attributed sales.</p>
+            <p>I spent a 2026 work term at Shopify as a Software Engineering Intern on the Ads Channels team, working on <a href="https://www.shopify.com/ca/shop-campaigns" target="_blank" rel="noopener noreferrer" className="team-member-link">Shop Campaigns</a>, Shopify's customer acquisition product. Merchants set a target cost per acquisition and pay only when a shopper actually buys, and the system places ads across the Shop app, the Shopify Product Network, and external channels like Meta, Google, and ChatGPT. The product has driven over 10 million attributed sales.</p>
 
             <div className="role-subsection">
               <h5>System Architecture</h5>
@@ -136,11 +136,11 @@ const ProjectDetail = ({ project, onBack }) => {
         {project.id === 1 && (
           <div className="about-this-role-section">
             <h4>About This Role</h4>
-            <p>I was a <strong>Machine Learning Engineer</strong> on WAT.ai, one of Waterloo's student-run AI design teams, working on FORTif.ai. The work grew into a research paper, <a href="https://drive.google.com/file/d/1zBYuexehyjrdZFhFxgOlSuqkMTsDlqgR/view" target="_blank" rel="noopener noreferrer" className="team-member-link"><em>FORTif.ai: A Multimodal Platform for Safer Independent Living</em></a>, which I co-authored with a 13-person team spanning Waterloo, York, and Queen's, supported by WAT.ai and the UbiLab at the University of Waterloo. We presented the work at <strong>CUCAI 2026</strong>, Canada's largest undergraduate AI conference, and the paper is published in the <a href="https://cucai.ca/papers/19" target="_blank" rel="noopener noreferrer" className="team-member-link">conference proceedings</a>.</p>
+            <p>I was a Machine Learning Engineer on WAT.ai, one of Waterloo's student-run AI design teams, working on FORTif.ai. The work grew into a research paper, <a href="https://drive.google.com/file/d/1zBYuexehyjrdZFhFxgOlSuqkMTsDlqgR/view" target="_blank" rel="noopener noreferrer" className="team-member-link"><em>FORTif.ai: A Multimodal Platform for Safer Independent Living</em></a>, which I co-authored with a 13-person team spanning Waterloo, York, and Queen's, supported by WAT.ai and the UbiLab at the University of Waterloo. We presented the work at <strong>CUCAI 2026</strong>, Canada's largest undergraduate AI conference, and the paper is published in the <a href="https://cucai.ca/papers/19" target="_blank" rel="noopener noreferrer" className="team-member-link">conference proceedings</a>.</p>
 
             <div className="role-subsection">
               <h5>The Project</h5>
-              <p>FORTif.ai helps seniors live independently, safely, for longer. The problem is real: roughly <strong>one in five Canadians</strong> is now 65 or older, falls are the <strong>leading cause of injury-related hospitalizations</strong>, and 20-30% of seniors experience at least one fall every year. Most existing tools react after an accident happens. We built a platform that works to prevent them, integrating three subsystems:</p>
+              <p>FORTif.ai helps seniors live independently, safely, for longer. The problem is real: roughly one in five Canadians is now 65 or older, falls are the leading cause of injury-related hospitalizations, and 20-30% of seniors experience at least one fall every year. Most existing tools react after an accident happens. We built a platform that works to prevent them, integrating three subsystems:</p>
               <div className="feature-tiles">
                 <div className="tile">
                   <div className="chip">
@@ -174,14 +174,14 @@ const ProjectDetail = ({ project, onBack }) => {
 
             <div className="role-subsection">
               <h5>Hazard Detection</h5>
-              <p>One of the core areas I worked on was the <strong>hazard detection system</strong>. We started by benchmarking conventional computer vision: <strong>YOLOv8</strong> ran fast on ~2 GB of RAM but was inconsistent on small, irregular hazards like scattered wires, while <strong>SAM3</strong> detected everything reliably but demands a CUDA GPU and ~25 GB of disk, which isn't realistic hardware for a senior's living room. That trade-off pushed us to a vision-language model, <strong>Gemini 2.5 Flash Lite</strong>, which analyzes frames and returns structured JSON: hazard type, location, confidence, and a severity rating from Safe to Critical, with SMS-ready alerts dispatched through <strong>Twilio</strong> and signature-based deduplication so the same rug doesn't ping you every few seconds.</p>
-              <p>The biggest lesson was how much <strong>prompt design</strong> matters. Baseline prompts kept missing rugs and toys on the floor; after iterating on walkway-focused prompts, the system reliably caught floor clutter, rolled rug edges, trailing cables, and even a pet wandering into the walking path, all without changing the model.</p>
+              <p>One of the core areas I worked on was the hazard detection system. We started by benchmarking conventional computer vision: YOLOv8 ran fast on ~2 GB of RAM but was inconsistent on small, irregular hazards like scattered wires, while SAM3 detected everything reliably but demands a CUDA GPU and ~25 GB of disk, which isn't realistic hardware for a senior's living room. That trade-off pushed us to a vision-language model, Gemini 2.5 Flash Lite, which analyzes frames and returns structured JSON: hazard type, location, confidence, and a severity rating from Safe to Critical, with SMS-ready alerts dispatched through Twilio and signature-based deduplication so the same rug doesn't ping you every few seconds.</p>
+              <p>The biggest lesson was how much prompt design matters. Baseline prompts kept missing rugs and toys on the floor; after iterating on walkway-focused prompts, the system reliably caught floor clutter, rolled rug edges, trailing cables, and even a pet wandering into the walking path, all without changing the model.</p>
             </div>
 
             <div className="role-subsection">
               <h5>AI Chatbot</h5>
-              <p>The conversational side is built on a <strong>retrieval-augmented generation (RAG)</strong> pipeline: Gemini 2.5 Flash for generation, a <strong>Weaviate</strong> vector database of patient-specific memories, and hybrid semantic + keyword search for retrieval, behind a Python <strong>FastAPI</strong> backend. Follow-up questions are rewritten into standalone queries so context never gets lost, and a medical-advice guardrail redirects anything clinical to a real healthcare professional.</p>
-              <p>Everything works by <strong>voice or text</strong>, because accessibility for users at every level of tech comfort is the whole point.</p>
+              <p>The conversational side is built on a retrieval-augmented generation (RAG) pipeline: Gemini 2.5 Flash for generation, a Weaviate vector database of patient-specific memories, and hybrid semantic + keyword search for retrieval, behind a Python FastAPI backend. Follow-up questions are rewritten into standalone queries so context never gets lost, and a medical-advice guardrail redirects anything clinical to a real healthcare professional.</p>
+              <p>Everything works by voice or text, because accessibility for users at every level of tech comfort is the whole point.</p>
             </div>
 
             <div className="role-subsection">
@@ -194,7 +194,7 @@ const ProjectDetail = ({ project, onBack }) => {
         {project.id === 2 && (
           <div className="about-this-role-section">
             <h4>About This Role</h4>
-            <p>I did two internships at QQuote in 2025. In the winter term I worked with <a href="https://www.linkedin.com/in/nathan-hufnagel-a3b5bb35/" target="_blank" rel="noopener noreferrer" className="team-member-link">Nathan Hufnagel</a> on <strong>product management</strong> and the <strong>full product lifecycle</strong>, from designing features to testing them. I liked it enough that I came back in the fall to get hands-on with the code, focused on <strong>API development</strong> and <strong>database optimization</strong>.</p>
+            <p>I did two internships at QQuote in 2025. In the winter term I worked with <a href="https://www.linkedin.com/in/nathan-hufnagel-a3b5bb35/" target="_blank" rel="noopener noreferrer" className="team-member-link">Nathan Hufnagel</a> on product management and the full product lifecycle, from designing features to testing them. I liked it enough that I came back in the fall to get hands-on with the code, focused on API development and database optimization.</p>
 
             <div className="role-subsection">
               <h5>What I Worked On</h5>
@@ -260,21 +260,21 @@ const ProjectDetail = ({ project, onBack }) => {
             <div className="role-subsection">
               <h5>Email Pipeline Optimization</h5>
               <p>The email system had a critical issue: cron jobs would only start generating emails at the scheduled send time, meaning emails that were supposed to go out at 10 AM wouldn't finish until 4 PM. Dealerships were receiving their reports hours late, which was unacceptable for time-sensitive business data.</p>
-              <p>We solved it by separating the preparation and sending phases: a dedicated <strong>cron job trigger</strong> I helped build preloads all the email data ahead of the scheduled send time, so when the target time arrives the system just sends what's already prepared instead of building it on the spot.</p>
+              <p>We solved it by separating the preparation and sending phases: a dedicated cron job trigger I helped build preloads all the email data ahead of the scheduled send time, so when the target time arrives the system just sends what's already prepared instead of building it on the spot.</p>
               <p>That change, plus further optimizations to the generation process itself, made end-to-end processing <strong>57.8% faster</strong>: email generation dropped from 3 hours 50 minutes to 1 hour 37 minutes, and once generated, emails now go out in under a minute, so dealerships get their reports on time.</p>
             </div>
 
             <div className="role-subsection">
               <h5>Database Optimization</h5>
-              <p>Two critical graphs in the Reporter platform were taking up to 80 seconds to load: the <strong>week-over-week quoting graph</strong> and the <strong>potential cumulative revenue graph</strong>. These graphs were querying massive tables and processing huge amounts of unnecessary data, making the email previews nearly unusable.</p>
-              <p>I helped re-architect the schema around purpose-built tables: one holding only the fields the week-over-week graph actually renders, another with the date fields and per-category revenue breakdowns behind the cumulative revenue graph. We also tuned the <strong>SQL</strong> queries and <strong>PHP</strong> code sitting on top of them.</p>
+              <p>Two critical graphs in the Reporter platform were taking up to 80 seconds to load: the week-over-week quoting graph and the potential cumulative revenue graph. These graphs were querying massive tables and processing huge amounts of unnecessary data, making the email previews nearly unusable.</p>
+              <p>I helped re-architect the schema around purpose-built tables: one holding only the fields the week-over-week graph actually renders, another with the date fields and per-category revenue breakdowns behind the cumulative revenue graph. We also tuned the SQL queries and PHP code sitting on top of them.</p>
               <p>The results were dramatic: the week-over-week quoting graph improved by an average of <strong>96.33%</strong> (42.78s down to 1.11s in the worst cases), and the potential cumulative revenue graph by <strong>98.73%</strong> (79.73s down to 0.74s).</p>
             </div>
 
             <div className="role-subsection">
               <h5>API Development</h5>
-              <p>I helped lead the design of <strong>custom API contracts</strong> for a client-facing system: endpoint definitions, request/response formats, validation rules, authentication requirements, and error handling, all specified in enough detail that internal services could build against them without guesswork.</p>
-              <p>It forced me to think about <strong>API design</strong> from the client's side. What data do clients actually need? How should responses be structured to be useful but not overwhelming? What edge cases matter? The product management experience from the winter helped me answer those questions with the end user in mind.</p>
+              <p>I helped lead the design of custom API contracts for a client-facing system: endpoint definitions, request/response formats, validation rules, authentication requirements, and error handling, all specified in enough detail that internal services could build against them without guesswork.</p>
+              <p>It forced me to think about API design from the client's side. What data do clients actually need? How should responses be structured to be useful but not overwhelming? What edge cases matter? The product management experience from the winter helped me answer those questions with the end user in mind.</p>
             </div>
 
             <div className="role-subsection">
@@ -418,7 +418,7 @@ const ProjectDetail = ({ project, onBack }) => {
         {project.id === 3 && (
           <div className="about-this-role-section">
             <h4>About This Role</h4>
-            <p>Over the course of 2025, I joined <a href="https://www.linkedin.com/in/hasanjee/" target="_blank" rel="noopener noreferrer" className="team-member-link">Bilal Hasanjee</a> and others to work on an <strong>AI-powered financial platform</strong>: a full suite for investment research, portfolio management, and wealth tracking. Working remotely, I took on both frontend and backend work.</p>
+            <p>Over the course of 2025, I joined <a href="https://www.linkedin.com/in/hasanjee/" target="_blank" rel="noopener noreferrer" className="team-member-link">Bilal Hasanjee</a> and others to work on an AI-powered financial platform: a full suite for investment research, portfolio management, and wealth tracking. Working remotely, I took on both frontend and backend work.</p>
 
             <div className="role-subsection">
               <h5>What I Built</h5>
@@ -464,13 +464,13 @@ const ProjectDetail = ({ project, onBack }) => {
 
             <div className="role-subsection">
               <h5>Real-Time Market Data</h5>
-              <p>The hardest engineering problem was making <strong>live market data</strong> feel instant. Quotes and portfolio values change constantly, so I spent my time on the plumbing: how we fetched from market data APIs, stayed inside providers' <strong>rate limits</strong>, dealt with latency, and kept renders efficient with React hooks and proper loading states so the dashboard never felt laggy.</p>
-              <p>Presentation mattered as much as speed. Investment data has to make sense at a glance, so I used <strong>Chart.js</strong> to build interactive visualizations of portfolio performance that drill down into specific time periods or <strong>asset classes</strong>. The tricky part was balancing detail with simplicity.</p>
+              <p>The hardest engineering problem was making live market data feel instant. Quotes and portfolio values change constantly, so I spent my time on the plumbing: how we fetched from market data APIs, stayed inside providers' rate limits, dealt with latency, and kept renders efficient with React hooks and proper loading states so the dashboard never felt laggy.</p>
+              <p>Presentation mattered as much as speed. Investment data has to make sense at a glance, so I used Chart.js to build interactive visualizations of portfolio performance that drill down into specific time periods or asset classes. The tricky part was balancing detail with simplicity.</p>
             </div>
 
             <div className="role-subsection">
               <h5>AI Research Interface</h5>
-              <p>I built the entry point for the platform's AI research tools: a custom React carousel of <strong>analysis modules</strong> covering different research angles, where clicking any module opens the chatbot with a pre-filled prompt and starts the analysis immediately. The goal was to take a user from a question about their portfolio to a running AI conversation in one click, without typing a prompt from scratch. Building it from scratch meant careful work with CSS transforms, debounced navigation, and render optimization.</p>
+              <p>I built the entry point for the platform's AI research tools: a custom React carousel of analysis modules covering different research angles, where clicking any module opens the chatbot with a pre-filled prompt and starts the analysis immediately. The goal was to take a user from a question about their portfolio to a running AI conversation in one click, without typing a prompt from scratch. Building it from scratch meant careful work with CSS transforms, debounced navigation, and render optimization.</p>
 
               <p>Here's the MVP in action.</p>
               <div style={{ marginTop: '1.5rem', marginBottom: '1.5rem', display: 'flex', justifyContent: 'center' }}>
@@ -504,7 +504,7 @@ const ProjectDetail = ({ project, onBack }) => {
 
             <div className="role-subsection">
               <h5>Deep Research Model</h5>
-              <p>I also worked on the <strong>deep research</strong> feature, which lets users request institutional-style analysis on a specific topic. The model pulls from multiple sources and synthesizes a detailed write-up. It's the difference between asking for a stock quote and asking for a thesis.</p>
+              <p>I also worked on the deep research feature, which lets users request institutional-style analysis on a specific topic. The model pulls from multiple sources and synthesizes a detailed write-up. It's the difference between asking for a stock quote and asking for a thesis.</p>
               <p>A quick demo:</p>
               <div style={{ marginTop: '1.5rem', marginBottom: '1.5rem', display: 'flex', justifyContent: 'center' }}>
                 <div style={{
@@ -537,7 +537,7 @@ const ProjectDetail = ({ project, onBack }) => {
 
             <div className="role-subsection">
               <h5>AI Market Insights</h5>
-              <p>We used language models to turn <strong>market trends</strong> into readable summaries and personalized investment insights. I helped design the prompts and the output structure, so a portfolio's story reads clearly instead of like raw numbers.</p>
+              <p>We used language models to turn market trends into readable summaries and personalized investment insights. I helped design the prompts and the output structure, so a portfolio's story reads clearly instead of like raw numbers.</p>
             </div>
 
             <div className="role-subsection">
@@ -596,7 +596,7 @@ const ProjectDetail = ({ project, onBack }) => {
 
             <div className="role-subsection">
               <h5>System Architecture</h5>
-              <p>We designed the <strong>system architecture</strong> around three services: Firebase for authentication, Stripe for payments, and Firestore as the primary database, covering everything from registration to subscription management to content access control.</p>
+              <p>We designed the system architecture around three services: Firebase for authentication, Stripe for payments, and Firestore as the primary database, covering everything from registration to subscription management to content access control.</p>
               <div style={{ marginTop: '1.5rem', marginBottom: '1.5rem' }}>
                 <img
                   src="./images/aeonArchitecture.webp"
