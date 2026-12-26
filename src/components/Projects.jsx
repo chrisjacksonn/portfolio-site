@@ -27,7 +27,7 @@ export const projectsData = [
     year: "2025",
     timeline: "Jan. 2025 - Apr. 2025",
     jobTitle: "Personal Project",
-    description: "An intelligent academic tracker with AI that manages courses and calculates GPAs.",
+    description: "An academic tracker with an AI syllabus parser that manages courses and calculates GPAs.",
     image: "./images/GradePadBg (0.0).webp",
     tech: "HTML, CSS, JavaScript, Firebase, Firestore, AI Parsing"
   },
