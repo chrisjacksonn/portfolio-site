@@ -74,10 +74,7 @@ body {
   font-style: normal;
   font-family: "Dynalight", cursive;
   margin: 0;
-  background: linear-gradient(135deg, #ffffff 0%, #e0e0e0 50%, #b0b0b0 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: #ffffff;
   letter-spacing: 0.3px;
   position: relative;
   line-height: 1.2;
@@ -493,10 +490,7 @@ body {
     font-family: "Dynalight", cursive;
     font-weight: 400;
     font-style: normal;
-    background: linear-gradient(135deg, #ffffff 0%, #e0e0e0 50%, #b0b0b0 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    color: #ffffff;
     letter-spacing: 0.2px;
     line-height: 1.2;
     margin: 0;
@@ -537,10 +531,7 @@ body {
     font-family: "Dynalight", cursive;
     font-weight: 400;
     font-style: normal;
-    background: linear-gradient(135deg, #ffffff 0%, #e0e0e0 50%, #b0b0b0 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    color: #ffffff;
     letter-spacing: 0.1px;
     line-height: 1.2;
   }
@@ -750,10 +741,7 @@ body {
   font-style: italic;
   font-family: "Cormorant Garamond", serif;
   margin: 0 0 0.25rem 0;
-  background: linear-gradient(135deg, #ffffff 0%, #e0e0e0 50%, #b0b0b0 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: #ffffff;
   letter-spacing: 0.3px;
   line-height: 1.2;
   display: flex;

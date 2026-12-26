@@ -19,10 +19,7 @@ const LoadingScreen = () => {
         fontSize: '2.5rem',
         fontFamily: '"Dynalight", cursive',
         fontWeight: 300,
-        background: 'linear-gradient(135deg, #ffffff 0%, #e0e0e0 50%, #b0b0b0 100%)',
-        WebkitBackgroundClip: 'text',
-        WebkitTextFillColor: 'transparent',
-        backgroundClip: 'text',
+        color: '#ffffff',
         marginBottom: '3rem'
       }}>
         Chris Jackson
