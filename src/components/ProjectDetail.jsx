@@ -242,8 +242,8 @@ const ProjectDetail = ({ project, onBack }) => {
               <h5>Product Management</h5>
               <ul style={{ marginLeft: '1.5rem', marginTop: '0.5rem' }}>
                 <li>Learned to think about features from the user's perspective, focusing on what actually solves problems rather than just what's technically possible</li>
-                <li>Writing feature specs taught me to think through edge cases and user flows before any code gets written</li>
-                <li>Got experience with prioritization and planning by seeing how the team balanced user requests with technical debt and business goals</li>
+                <li>Wrote feature specs that worked through edge cases and user flows before any code was written</li>
+                <li>Saw how the team weighed user requests against technical debt and business goals when planning</li>
                 <li>Learned the value of getting an extremely early MVP out the door, sometimes building something as simple as an Excel spreadsheet to validate ideas before coding</li>
               </ul>
             </div>
@@ -251,9 +251,8 @@ const ProjectDetail = ({ project, onBack }) => {
             <div className="role-subsection">
               <h5>Design & UX</h5>
               <ul style={{ marginLeft: '1.5rem', marginTop: '0.5rem' }}>
-                <li>Created hundreds of wireframes using Figma, making sure to factor in every possible click and scenario</li>
-                <li>Gained respect for the design process by experiencing how much thought goes into user flows from rough sketches to polished mockups</li>
-                <li>Learned to pay attention to spacing, typography, colour choices, and different states like loading, error, and success</li>
+                <li>Made hundreds of wireframes in Figma, covering each click path and scenario</li>
+                <li>Designed every state of a screen, including loading, error, and success, not only the default one</li>
               </ul>
             </div>
 
@@ -407,9 +406,8 @@ const ProjectDetail = ({ project, onBack }) => {
             <div className="role-subsection">
               <h5>What I Learned</h5>
               <ul style={{ marginLeft: '1.5rem', marginTop: '0.5rem' }}>
-                <li>The most impactful products solve specific, deeply felt problems. My narrow pain point of losing grade data across sessions led to a solution that students actually wanted to use</li>
-                <li>Shipping rough prototypes early caught wrong assumptions while they were still cheap to fix</li>
-                <li>Polish matters: a clean interface is half the reason people trusted GradePad over the dated alternatives</li>
+                <li>I built GradePad because I kept losing my grade data between sessions. Fixing that one problem was enough to get other students using it</li>
+                <li>A clean interface was a big part of why people chose GradePad over the dated alternatives</li>
               </ul>
             </div>
           </div>
@@ -542,7 +540,7 @@ const ProjectDetail = ({ project, onBack }) => {
 
             <div className="role-subsection">
               <h5>The Experience</h5>
-              <p>I integrated market data APIs and worked with real-time financial data streams, which meant dealing with latency, rate limits, and data accuracy. I also had to think carefully about regulatory compliance, security protocols, and proper handling of sensitive financial information. Features that touch real money and user investments demand a level of attention to detail I hadn't needed anywhere else.</p>
+              <p>Working with live market data meant dealing with latency, rate limits, and data accuracy. Features that touch real money and people's investments needed more care than anything I'd built before.</p>
             </div>
           </div>
         )}
