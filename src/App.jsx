@@ -2,59 +2,13 @@ import React, { useState, useEffect, useLayoutEffect, useRef } from 'react'
 import Header from './components/Header'
 import Projects, { projectsData } from './components/Projects'
 import ProjectDetail from './components/ProjectDetail'
-import LoadingScreen from './components/LoadingScreen'
 
 function App() {
   const [selectedProject, setSelectedProject] = useState(null)
-  const [isLoading, setIsLoading] = useState(true)
   // Home scroll position saved when a project is opened, restored on back
   const savedHomeScroll = useRef(0)
   const pendingHomeScroll = useRef(null)
 
-  // Handle loading animation
-  useEffect(() => {
-    const minLoadTime = 800 // Minimum loading time to prevent flash
-    
-    const timer1 = setTimeout(() => {
-      setIsLoading(false)
-    }, minLoadTime)
-    
-    // Wait for fonts to load
-    if (document.fonts && document.fonts.ready) {
-      const waitForFirstRowImages = async () => {
-        const imageUrls = [
-          '/images/ShopifyBg.webp',
-          '/images/WataiHero.webp'
-        ]
-        const decodeOne = (src) => new Promise((resolve) => {
-          const img = new Image()
-          const done = () => resolve(true)
-          img.onload = done
-          img.onerror = done
-          if (img.decode) {
-            img.decode().then(done).catch(done)
-          }
-          img.src = src
-        })
-        const timeout = new Promise((resolve) => setTimeout(resolve, 1800))
-        await Promise.race([
-          Promise.allSettled(imageUrls.map(decodeOne)),
-          timeout
-        ])
-      }
-
-      document.fonts.ready.then(async () => {
-        await waitForFirstRowImages()
-        clearTimeout(timer1)
-        setTimeout(() => {
-          setIsLoading(false)
-        }, 100)
-      })
-    }
-    
-    return () => clearTimeout(timer1)
-  }, [])
-  
   // Disable browser scroll restoration
   useEffect(() => {
     if ('scrollRestoration' in window.history) {
@@ -105,7 +59,6 @@ function App() {
   // Once the page has settled, quietly warm the cache with the
   // project detail images so opening any project feels instant
   useEffect(() => {
-    if (isLoading) return
     if (navigator.connection && navigator.connection.saveData) return
     const detailImages = [
       '/images/ShopifyLaptop.webp',
@@ -127,7 +80,7 @@ function App() {
     }
     const timer = setTimeout(warm, 2500)
     return () => clearTimeout(timer)
-  }, [isLoading])
+  }, [])
 
   // Restore home scroll position after returning from a project detail
   useLayoutEffect(() => {
@@ -168,11 +121,6 @@ function App() {
       setSelectedProject(null)
       document.title = 'Chris Jackson'
     }
-  }
-
-  // Show loading screen while page is loading
-  if (isLoading) {
-    return <LoadingScreen />
   }
 
   if (selectedProject) {
