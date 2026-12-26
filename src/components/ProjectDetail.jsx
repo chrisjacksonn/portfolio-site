@@ -197,54 +197,14 @@ const ProjectDetail = ({ project, onBack }) => {
             <p>I did two internships at QQuote in 2025. In the winter term I worked with <a href="https://www.linkedin.com/in/nathan-hufnagel-a3b5bb35/" target="_blank" rel="noopener noreferrer" className="team-member-link">Nathan Hufnagel</a> on product management and the full product lifecycle, from designing features to testing them. I liked it enough that I came back in the fall to get hands-on with the code, focused on API development and database optimization.</p>
 
             <div className="role-subsection">
-              <h5>What I Worked On</h5>
-              <div className="feature-tiles">
-                <div className="tile">
-                  <div className="chip">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                      <path d="M19,3H5C3.89,3 3,3.89 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V5C21,3.89 20.1,3 19,3M19,5V7H5V5H19M5,19V9H19V19H5M7,11H9V17H7V11M11,11H13V17H11V11M15,11H17V17H15V11Z" />
-                    </svg>
-                  </div>
-                  <h5>Feature Specifications</h5>
-                  <p>Wrote feature specs and requirements that guided what the development team built</p>
-                </div>
-                <div className="tile">
-                  <div className="chip">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                      <path d="M20.71,4.63L19.37,3.29C19,2.9 18.35,2.9 17.96,3.29L9,12.25L11.75,15L20.71,6.04C21.1,5.65 21.1,5 20.71,4.63M7,14A3,3 0 0,0 4,17C4,18.31 2.84,19 2,19C2.92,20.22 4.5,21 6,21A4,4 0 0,0 10,17A3,3 0 0,0 7,14Z" />
-                    </svg>
-                  </div>
-                  <h5>Design & Wireframes</h5>
-                  <p>Wireframes and mockups in Figma that let the team see product ideas before building them</p>
-                </div>
-                <div className="tile">
-                  <div className="chip">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                      <path d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z" />
-                    </svg>
-                  </div>
-                  <h5>QA Testing</h5>
-                  <p>Tested features across scenarios so bugs got caught before customers found them</p>
-                </div>
-                <div className="tile">
-                  <div className="chip">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                      <path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20Z" />
-                    </svg>
-                  </div>
-                  <h5>Documentation</h5>
-                  <p>Internal documentation for team processes and the projects that came after mine</p>
-                </div>
-              </div>
-            </div>
-
-            <div className="role-subsection">
               <h5>Product Management</h5>
               <ul style={{ marginLeft: '1.5rem', marginTop: '0.5rem' }}>
                 <li>Learned to think about features from the user's perspective, focusing on what actually solves problems rather than just what's technically possible</li>
                 <li>Wrote feature specs that worked through edge cases and user flows before any code was written</li>
                 <li>Saw how the team weighed user requests against technical debt and business goals when planning</li>
                 <li>Learned the value of getting an extremely early MVP out the door, sometimes building something as simple as an Excel spreadsheet to validate ideas before coding</li>
+                <li>Tested features across scenarios so bugs got caught before customers found them</li>
+                <li>Wrote internal documentation for team processes and the projects that came after mine</li>
               </ul>
             </div>
 
@@ -301,61 +261,11 @@ const ProjectDetail = ({ project, onBack }) => {
               <ul style={{ marginLeft: '1.5rem', marginTop: '0.5rem' }}>
                 <li>Persistent multi-course grade tracking with autosave</li>
                 <li>Semester dashboard with GPA and per-course summaries</li>
-                <li>AI-powered Syllabus Parser that converts pasted syllabi into graded evaluations</li>
+                <li>AI-powered Syllabus Parser, running in a Netlify function, that converts pasted syllabi into graded evaluations</li>
                 <li>Firestore storage for logged-in users with cross-device sync</li>
                 <li>localStorage for guest accounts that persists across sessions and page reloads</li>
                 <li>Theming and clean, responsive UI with installable PWA support</li>
               </ul>
-            </div>
-
-            {/* How it works steps */}
-            <ol className="steps-rail">
-              <li><span className="dot">1</span><h6>Sign Up</h6><p>Create account or continue as guest</p></li>
-              <li><span className="dot">2</span><h6>Add Courses</h6><p>Weights, due dates, categories</p></li>
-              <li><span className="dot">3</span><h6>Parse Syllabus</h6><p>LLM turns text into evaluations</p></li>
-              <li><span className="dot">4</span><h6>Track</h6><p>Autosave, dashboards, insights</p></li>
-            </ol>
-
-            <div className="role-subsection">
-              <h5>Technical Highlights</h5>
-              <div className="feature-tiles">
-                <div className="tile">
-                  <div className="chip">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                      <path d="M10,17V14H3V10H10V7L15,12L10,17M10,2H19A2,2 0 0,1 21,4V20A2,2 0 0,1 19,22H10A2,2 0 0,1 8,20V18H10V20H19V4H10V6H8V4A2,2 0 0,1 10,2Z" />
-                    </svg>
-                  </div>
-                  <h5>Authentication & Sync</h5>
-                  <p>Firebase Auth + Firestore for sign-in and cross-device sync</p>
-                </div>
-                <div className="tile">
-                  <div className="chip">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                      <path d="M17,12L12,17V14H8V10H12V7M19,3H5C3.89,3 3,3.9 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V5C21,3.89 20.1,3 19,3Z" />
-                    </svg>
-                  </div>
-                  <h5>Real-time Persistence</h5>
-                  <p>Every input saves as you type, so nothing is lost on refresh</p>
-                </div>
-                <div className="tile">
-                  <div className="chip">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                      <path d="M12,15.5A3.5,3.5 0 0,1 8.5,12A3.5,3.5 0 0,1 12,8.5A3.5,3.5 0 0,1 15.5,12A3.5,3.5 0 0,1 12,15.5M19.43,12.97C19.47,12.65 19.5,12.33 19.5,12C19.5,11.67 19.47,11.34 19.43,11.03L21.54,9.37C21.73,9.22 21.78,8.95 21.66,8.73L19.66,5.27C19.54,5.05 19.27,4.96 19.05,5.05L16.56,6.05C16.04,5.66 15.5,5.32 14.87,5.07L14.5,2.42C14.46,2.18 14.25,2 14,2H10C9.75,2 9.54,2.18 9.5,2.42L9.13,5.07C8.5,5.32 7.96,5.66 7.44,6.05L4.95,5.05C4.73,4.96 4.46,5.05 4.34,5.27L2.34,8.73C2.21,8.95 2.27,9.22 2.46,9.37L4.57,11.03C4.53,11.34 4.5,11.67 4.5,12C4.5,12.33 4.53,12.65 4.57,12.97L2.46,14.63C2.27,14.78 2.21,15.05 2.34,15.27L4.34,18.73C4.46,18.95 4.73,19.03 4.95,18.95L7.44,17.94C7.96,18.34 8.5,18.68 9.13,18.93L9.5,21.58C9.54,21.82 9.75,22 10,22H14C14.25,22 14.46,21.82 14.5,21.58L14.87,18.93C15.5,18.67 16.04,18.34 16.56,17.94L19.05,18.95C19.27,19.03 19.54,18.95 19.66,18.73L21.66,15.27C21.78,15.05 21.73,14.78 21.54,14.63L19.43,12.97Z" />
-                    </svg>
-                  </div>
-                  <h5>Serverless AI</h5>
-                  <p>Netlify function with LLM integration to parse any syllabus into structured assignments</p>
-                </div>
-                <div className="tile">
-                  <div className="chip">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                      <path d="M19,3H5C3.89,3 3,3.89 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V5C21,3.89 20.1,3 19,3M19,5V7H5V5H19M5,19V9H19V19H5M7,11H9V17H7V11M11,11H13V17H11V11M15,11H17V17H15V11Z" />
-                    </svg>
-                  </div>
-                  <h5>Guest Data Persistence</h5>
-                  <p>localStorage for guests: auto-saves and persists across sessions without an account</p>
-                </div>
-              </div>
             </div>
 
             <div className="role-subsection">
@@ -415,48 +325,6 @@ const ProjectDetail = ({ project, onBack }) => {
           <div className="about-this-role-section">
             <h4>About This Role</h4>
             <p>Over the course of 2025, I joined <a href="https://www.linkedin.com/in/hasanjee/" target="_blank" rel="noopener noreferrer" className="team-member-link">Bilal Hasanjee</a> and others to work on an AI-powered financial platform: a full suite for investment research, portfolio management, and wealth tracking. Working remotely, I took on both frontend and backend work.</p>
-
-            <div className="role-subsection">
-              <h5>What I Built</h5>
-              <div className="feature-tiles">
-                <div className="tile">
-                  <div className="chip">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                      <path d="M14,6L10.25,11L13.1,14.8L11.5,16C9.81,13.75 7,10 7,10L1,18H23L14,6Z" />
-                    </svg>
-                  </div>
-                  <h5>Front-End Development</h5>
-                  <p>React dashboards for portfolio tracking and live market data, tuned for fast renders and responsive charts</p>
-                </div>
-                <div className="tile">
-                  <div className="chip">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                      <path d="M12,3C7.58,3 4,4.79 4,7C4,9.21 7.58,11 12,11C16.42,11 20,9.21 20,7C20,4.79 16.42,3 12,3M4,9V12C4,14.21 7.58,16 12,16C16.42,16 20,14.21 20,12V9C20,11.21 16.42,13 12,13C7.58,13 4,11.21 4,9M4,14V17C4,19.21 7.58,21 12,21C16.42,21 20,19.21 20,17V14C20,16.21 16.42,18 12,18C7.58,18 4,16.21 4,14Z" />
-                    </svg>
-                  </div>
-                  <h5>Back-End & API Integration</h5>
-                  <p>Server-side logic for market data APIs, authentication, and session management</p>
-                </div>
-                <div className="tile">
-                  <div className="chip">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                      <path d="M16,6L18.29,8.29L13.41,13.17L9.41,9.17L2,16.59L3.41,18L9.41,12L13.41,16L19.71,9.71L22,12V6H16Z" />
-                    </svg>
-                  </div>
-                  <h5>Data Visualization & Analytics</h5>
-                  <p>Chart.js visualizations of investment KPIs and historical performance, with drill-down by time period and asset class</p>
-                </div>
-                <div className="tile">
-                  <div className="chip">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                      <path d="M20.71,4.63L19.37,3.29C19,2.9 18.35,2.9 17.96,3.29L9,12.25L11.75,15L20.71,6.04C21.1,5.65 21.1,5 20.71,4.63M7,14A3,3 0 0,0 4,17C4,18.31 2.84,19 2,19C2.92,20.22 4.5,21 6,21A4,4 0 0,0 10,17A3,3 0 0,0 7,14Z" />
-                    </svg>
-                  </div>
-                  <h5>Advanced AI Tools</h5>
-                  <p>LLM-powered deep research and PDF parsing for in-depth financial analysis</p>
-                </div>
-              </div>
-            </div>
 
             <div className="role-subsection">
               <h5>Real-Time Market Data</h5>
